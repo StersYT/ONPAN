@@ -69,6 +69,9 @@ def na_onp(tokens):
         "/": 2,
     }
 
+    if kawalki is None:
+        return
+
     for token in tokens:
         # liczba idzie od razu na wyjscie
         if isinstance(token, (int, float)):
@@ -82,7 +85,7 @@ def na_onp(tokens):
                 wyjscie.append(stos.pop())
             # jeśli nie było otwierającego nawiasu to jeset błąd w nawaisach
             if not stos:
-                print("Za dużo nawiasów zamykających!1!")
+                print("Za dużo nawiasów zamykających!!!")
                 return None
 
             stos.pop() # usuwa nawias (
@@ -105,12 +108,19 @@ def na_onp(tokens):
 def oblicz_onp(onp):
     stos = []
 
+    if kawalki is None:
+        return
+
     for element in onp:
         # jesli to liczba to idzie na stos
         if isinstance(element, (int, float)):
             stos.append(element)
         # jeśli to operator to ściągamy dwie liczby i obliczamy
         elif element in "+-*/":
+            if len(stos) < 2:
+                print("Niepoprawne wyrażenie")
+                return None
+
             b = stos.pop() # prawa liczba
             a = stos.pop() # lewa liczba
 
